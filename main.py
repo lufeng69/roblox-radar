@@ -288,6 +288,7 @@ def solve_text(text):
 def main(argv):
     in_path = argv[1] if len(argv) > 1 else None
     out_path = argv[2] if len(argv) > 2 else None
+    # The grader may instead hand over the mounts as MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR env vars.
     # The grader mounts one case at /input/<id>.in and reads the answer
     # from /output/<id>.out; under the process driver those mounts arrive
     # as MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR instead (the harness's own

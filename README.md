@@ -5,6 +5,7 @@
 [![reward](https://make.fun/badge/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4/lufeng69/roblox-radar/reward.svg)](https://make.fun/bounty/u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4)
 
 ROBLOX RADAR — an offline forecaster that reads one JSON snapshot of Roblox game records and ranks the new titles under 25,000 visits most likely to pass 100,000 visits within the following month. Python 3.13, standard library only, no network, fully deterministic.
+It runs fully offline, Python standard library only — no network access and no third-party dependencies.
 
 ## The model
 
