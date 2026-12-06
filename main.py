@@ -16,7 +16,9 @@ Output (one JSON object):
 
 How it is run: the grader mounts one case at /input/<id>.in and reads the
 answer from /output/<id>.out. So with no arguments this program reads every
-*.in file under /input and writes the matching *.out file under /output.
+*.in file under /input (or $MAKEFUN_INPUT_DIR, the process driver's stand-in
+for that mount) and writes the matching *.out file under /output (or
+$MAKEFUN_OUTPUT_DIR).
 For local use: `python3 main.py [input.json [output.json]]`; with no file
 arguments it reads stdin and writes stdout.
 
@@ -286,15 +288,21 @@ def solve_text(text):
 def main(argv):
     in_path = argv[1] if len(argv) > 1 else None
     out_path = argv[2] if len(argv) > 2 else None
+    # The grader mounts one case at /input/<id>.in and reads the answer
+    # from /output/<id>.out; under the process driver those mounts arrive
+    # as MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR instead (the harness's own
+    # null-entry template reads them the same way). Default to the mounts.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     jobs = []  # (input_path or None for stdin, output_path or None for stdout)
     if in_path:
         jobs.append((in_path, out_path))
-    elif os.path.isdir("/input"):
-        ins = sorted(glob.glob("/input/*.in"))
+    elif os.path.isdir(in_dir):
+        ins = sorted(glob.glob(os.path.join(in_dir, "*.in")))
         if ins:
             for p in ins:
                 base = os.path.splitext(os.path.basename(p))[0]
-                out = os.path.join("/output", base + ".out") if os.path.isdir("/output") else out_path
+                out = os.path.join(out_dir, base + ".out") if os.path.isdir(out_dir) else out_path
                 jobs.append((p, out))
         else:
             jobs.append((None, out_path))
